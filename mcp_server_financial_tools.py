@@ -68,14 +68,11 @@ mcp_server = FastMCP("YFinance MCP Server")
 # Register the tools
 @mcp_server.tool(
     name="stock_prices",
-    description="Get daily close prices for a given stock ticker.  The JSON returned will conttain Date and Close (i.e. Close Price)).  There will only be one price per day.  To avoid staleness, only prices in the last 3 months are included."
+    description="Get daily close prices for a given stock ticker.  The JSON returned will contain Date and Close (i.e. Close Price).  There will only be one price per day.  To avoid staleness, only prices in the last 3 months are included."
 ) 
 async def retreive_prices_tool(ticker: str) -> str:
     return retreive_prices(ticker)
 
-
-
-# Register the tools
 @mcp_server.tool(
     name="stock_analyst_estimates",
     description="Get analyst recommendations and price targets for a given stock ticker.  The JSON returned will contain Firm (a.k.a. Analyst), currentPriceTarget and ToGrade (a.k.a. Recommendation).  There will only be one forecast per Firm/Analyst and currentPriceTarget=0 records are excluded.  To avoid staleness, only estimates in the last 30 days are included."
@@ -133,5 +130,6 @@ if __name__ == "__main__":
     # Proceed with starting the FastMCP server
     # Your server startup code here
     print("OLLAMA_API_KEY is set. Starting the FastMCP server...")
+
 
     mcp_server.run(transport="streamable-http")
